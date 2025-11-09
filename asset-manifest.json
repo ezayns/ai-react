@@ -1,0 +1,13 @@
+{
+  "files": {
+    "main.css": "/ai-react/static/css/main.6fa18725.css",
+    "main.js": "/ai-react/static/js/main.6068de3e.js",
+    "index.html": "/ai-react/index.html",
+    "main.6fa18725.css.map": "/ai-react/static/css/main.6fa18725.css.map",
+    "main.6068de3e.js.map": "/ai-react/static/js/main.6068de3e.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.6fa18725.css",
+    "static/js/main.6068de3e.js"
+  ]
+}
