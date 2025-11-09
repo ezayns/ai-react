@@ -1,0 +1,113 @@
+.audio-visualizer-plain {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 200px;
+  width: 300px;
+}
+
+.visualizer-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.wave-svg {
+  filter: drop-shadow(0 0 8px currentColor);
+}
+
+.wave-line {
+  transition: all 0.5s ease;
+  filter: url(#wave-glow);
+}
+
+/* Listening mode - gentle, flowing water waves */
+.wave-line.listening {
+  stroke-width: 2;
+  animation: listening-flow 3s ease-in-out infinite;
+}
+
+@keyframes listening-flow {
+  0%, 100% {
+    filter: drop-shadow(0 0 5px currentColor);
+  }
+  50% {
+    filter: drop-shadow(0 0 12px currentColor);
+  }
+}
+
+/* Thinking mode - calm, rhythmic waves */
+.wave-line.thinking {
+  stroke-width: 2;
+  animation: thinking-ripple 4s ease-in-out infinite;
+}
+
+@keyframes thinking-ripple {
+  0%, 100% {
+    stroke-width: 2;
+    opacity: 0.8;
+  }
+  50% {
+    stroke-width: 2.5;
+    opacity: 1;
+  }
+}
+
+/* Speaking mode - energetic, flowing waves */
+.wave-line.speaking {
+  stroke-width: 3;
+  animation: speaking-surge 1.5s ease-in-out infinite;
+}
+
+@keyframes speaking-surge {
+  0%, 100% {
+    filter: drop-shadow(0 0 8px currentColor);
+    stroke-width: 3;
+  }
+  50% {
+    filter: drop-shadow(0 0 20px currentColor);
+    stroke-width: 4;
+  }
+}
+
+.wave-dot {
+  animation: dot-float 1.2s ease-in-out infinite;
+}
+
+@keyframes dot-float {
+  0%, 100% {
+    transform: translateY(0px);
+    r: 3;
+  }
+  50% {
+    transform: translateY(-5px);
+    r: 4;
+  }
+}
+
+/* Idle state - very gentle wave */
+.wave-line:not(.listening):not(.thinking):not(.speaking) {
+  stroke-width: 1.5;
+  opacity: 0.4;
+  animation: idle-drift 6s ease-in-out infinite;
+}
+
+@keyframes idle-drift {
+  0%, 100% {
+    transform: translateY(0px);
+    opacity: 0.3;
+  }
+  50% {
+    transform: translateY(2px);
+    opacity: 0.5;
+  }
+}
+
+/* Add SVG filter for better glow */
+.wave-svg defs {
+  filter: url(#wave-glow);
+}
+
+.wave-svg {
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+}
